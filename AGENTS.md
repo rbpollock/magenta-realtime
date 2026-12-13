@@ -62,14 +62,20 @@ the Max/Pd/SuperCollider externals. Those are Apple-only by design
 
 ## Handoff artifacts
 
-- **Local branch** at `/home/service/workspace/magenta-realtime`
-  on `windows/path-a`. Latest commit is whatever `git log -1` shows.
+- **GitHub**: pushed to
+  `https://github.com/rbpollock/magenta-realtime` on branch
+  `windows/path-a`.
+- **Local clone** at `/home/service/workspace/magenta-realtime`
+  on `windows/path-a` (tracking `origin/windows/path-a`).
 - **Portable patch** at
   `/home/service/workspace/magenta-rt-windows-path-a.patch` —
-  applies with `git apply`.
-- **No push to the fork.** No credentials. Whoever has push access
-  can run `git push -u origin windows/path-a` from any clone that
-  has this branch.
+  regenerate with
+  `git format-patch main..HEAD --stdout -1 > /tmp/...patch`.
+- **Windows entry point**: on a Windows box, after cloning the fork
+  and checking out this branch, run
+  `powershell -ExecutionPolicy Bypass -File .\scripts\windows\setup-windows.ps1`
+  then
+  `.\.venv\Scripts\python.exe .\scripts\windows\generate-windows.py --prompt "ambient pads" --duration 8 --output out.wav`.
 
 ## Quick commands the next agent might want
 
